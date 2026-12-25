@@ -1,0 +1,91 @@
+@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap");
+
+:root {
+  color-scheme: light; /* Alterado para suportar o novo fundo claro */
+  --bg-primary: #F8FAFC;
+  --bg-secondary: #EFF6FF;
+  --bg-tertiary: #DBEAFE;
+  --bg-panel: rgba(255, 255, 255, .85);
+  --bg-panel-strong: rgba(248, 250, 252, .9);
+  --bg-glass: rgba(255, 255, 255, .7);
+  --text-primary: #0F172A;
+  --text-secondary: #334155;
+  --text-muted: #64748B;
+  --text-dim: rgba(100, 116, 139, .72);
+  
+  /* Identidade Azul (substitui o roxo) */
+  --purple: #3B82F6;
+  --purple-deep: #1D4ED8;
+  --purple-soft: #2563EB;
+  --violet-light: #3B82F6;
+  --sapphire-light: #60A5FA;
+  
+  /* Cores de Estado - Mantidas exatamente como solicitado */
+  --emerald-light: #80f5d2;
+  --crimson-light: #ff6bbd;
+  --gold-bright: #1D4ED8; /* Remapeado para azul para manter consistência */
+  --gold-mid: #2563EB; /* Remapeado para azul */
+  --danger: #ff6bbd; /* VERMLHO EXATO PRESERVADO */
+  --success: #80f5d2;
+  
+  /* Bordas */
+  --border-soft: #E2E8F0;
+  --border-standard: #E2E8F0;
+  --border-strong: #93C5FD;
+  
+  /* Sombras e Glows Azuis */
+  --shadow-soft: 0 16px 48px rgba(15, 23, 42, .08);
+  --shadow-premium: 0 24px 80px rgba(15, 23, 42, .12);
+  --glow-purple: 0 0 24px rgba(59, 130, 246, .18);
+  --glow-strong: 0 0 36px rgba(37, 99, 235, .28);
+  --violet-glow: 0 0 28px rgba(59, 130, 246, .22);
+  --sapphire-glow: 0 0 28px rgba(147, 197, 254, .2);
+  --emerald-glow: 0 0 28px rgba(128, 245, 210, .18);
+  --crimson-glow: 0 0 28px rgba(255, 107, 189, .2); /* VERMLHO EXATO PRESERVADO */
+  --gold-glow: 0 0 28px rgba(37, 99, 235, .18);
+  
+  /* Não alterados: raio, espaçamento, fontes, blur, z-index, easing */
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+  --radius: var(--radius-lg);
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-3xl: 72px;
+  --font-display: Cinzel, Georgia, serif;
+  --font-body: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --blur-glass: blur(18px);
+  --blur-sidebar: blur(22px);
+  --sidebar-width: 286px;
+  --z-bg: -3;
+  --z-base: 1;
+  --z-sticky: 50;
+  --z-sidebar: 80;
+  --z-skip: 100;
+  --ease-premium: cubic-bezier(.2, .8, .2, 1);
+  --transition-fast: .18s var(--ease-premium);
+  --transition-base: .22s var(--ease-premium);
+  --transition-slow: .7s var(--ease-premium);
+  --bg: var(--bg-primary);
+  --bg-soft: var(--bg-secondary);
+  --panel: var(--bg-panel);
+  --panel-solid: var(--bg-tertiary);
+  --panel-light: var(--bg-glass);
+  --line: var(--border-soft);
+  --line-strong: var(--border-strong);
+  --text: var(--text-primary);
+  --muted: var(--text-muted);
+  --soft: var(--text-secondary);
+  --violet: var(--purple-deep);
+  --shadow: var(--shadow-premium);
+  --glow: var(--glow-strong);
+  --sidebar: var(--sidebar-width);
+  --ease: var(--ease-premium);
+}
