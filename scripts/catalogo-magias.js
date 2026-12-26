@@ -93,17 +93,52 @@ function render() {
     return;
   }
 
-  container.innerHTML = filtered.map((magia) => {
-    const showVagas = hasVagaControls(magia);
-    return `
-    <button class="magic-card rarity-${normalize(magia.rarity)}" type="button" data-magic-id="${escapeHtml(magia.id)}" aria-label="Abrir detalhes de ${escapeHtml(magia.name)}">
-      <span class="magic-card__symbol" aria-hidden="true">${raritySymbols[magia.rarity]}</span>
-      <span class="magic-card__top"><span class="rarity-tag">${escapeHtml(magia.rarity)}</span>${showVagas ? `<span class="status-dot status-${normalize(statusFor(magia))}"></span>` : ""}</span>
-      <span class="magic-card__name">${escapeHtml(magia.name)}</span>
-      ${magia.family ? `<span class="magic-card__family">Associação: ${escapeHtml(magia.family)}</span>` : ""}
-      ${showVagas ? `<span class="magic-card__status">${escapeHtml(statusFor(magia))}</span><span class="magic-card__vagas">${magia.occupied.length}/${magia.limit} ocupadas</span>` : ""}
-    </button>
-  `; }).join("");
+  const rarityOrder = ["Comum", "Raro", "Especial", "Lendário"];
+  const raritySymbolsTitle = { Comum: "◇", Raro: "✦", Especial: "✧", Lendário: "♛" };
+
+  container.innerHTML = rarityOrder
+    .filter((rarity) => filtered.some((magia) => magia.rarity === rarity))
+    .map((rarity) => {
+      const magiasDaRaridade = filtered.filter((magia) => magia.rarity === rarity);
+      const showVagas = rarity === "Especial" || rarity === "Lendário";
+
+      return `
+      <section class="magic-table-section rarity-section-${normalize(rarity)}" aria-labelledby="raridade-${normalize(rarity)}">
+        <div class="magic-table-heading">
+          <span class="magic-table-symbol" aria-hidden="true">${raritySymbolsTitle[rarity]}</span>
+          <h3 id="raridade-${normalize(rarity)}">Raridade ${rarity}</h3>
+          <span>${magiasDaRaridade.length} ${magiasDaRaridade.length === 1 ? "magia" : "magias"}</span>
+        </div>
+        <div class="magic-table-panel">
+          <table class="bc-table magic-table">
+            <thead>
+              <tr>
+                <th>Magia</th>
+                <th>Associação</th>
+                ${showVagas ? "<th>Disponibilidade</th><th>Vagas</th>" : ""}
+              </tr>
+            </thead>
+            <tbody>
+              ${magiasDaRaridade.map((magia) => `
+                <tr>
+                  <td>
+                    <button class="magic-name-button" type="button" data-magic-id="${escapeHtml(magia.id)}" aria-label="Abrir detalhes de ${escapeHtml(magia.name)}">
+                      ${escapeHtml(magia.name)}
+                    </button>
+                  </td>
+                  <td>${magia.family ? escapeHtml(magia.family) : "—"}</td>
+                  ${showVagas ? `
+                    <td><span class="table-status status-${normalize(statusFor(magia))}">${escapeHtml(statusFor(magia))}</span></td>
+                    <td>${magia.occupied.length}/${magia.limit}</td>
+                  ` : ""}
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      </section>
+      `;
+    }).join("");
 }
 
 function openDetails(id) {
