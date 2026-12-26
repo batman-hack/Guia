@@ -720,18 +720,18 @@
 
 .bc-table {
   width: 100%;
-  min-width: 680px;
+  min-width: 0;
+  table-layout: fixed;
   border-collapse: collapse;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .bc-table th,
 .bc-table td {
-  padding: 14px 16px;
-  border-bottom: 1px solid var(--border-soft);
-  color: var(--text-muted);
-  text-align: left;
-  vertical-align: top;
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+  word-break: normal;
 }
 
 .bc-table th {
@@ -832,38 +832,85 @@
 .fs-xl { font-size: 30px !important; }
 .fs-2xl { font-size: 42px !important; }
 
-@media (max-width: 980px) {
-  .sidebar-note {
-    position: static;
-    margin-top: 18px;
-  }
+/* Dimensionamento responsivo real de cards e tabelas */
+*, *::before, *::after { box-sizing: border-box; }
+
+.card,
+.card-primary,
+.bc-card,
+.bc-grid,
+.bc-grid-1,
+.bc-grid-2,
+.bc-grid-3,
+.bc-grid-4,
+.layout-container,
+.bc-container {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.bc-container,
+.layout-container { margin-inline: auto; }
+
+.card-plain-table,
+.component-table-panel {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.bc-table {
+  width: 100%;
+  min-width: 0;
+  table-layout: fixed;
+  border-collapse: collapse;
+  overflow: visible;
+}
+
+.bc-table th,
+.bc-table td {
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+  word-break: normal;
 }
 
 @media (max-width: 768px) {
-  .ornament {
-    flex-wrap: wrap;
-    margin-bottom: 18px;
+  .bc-grid,
+  .bc-grid-1,
+  .bc-grid-2,
+  .bc-grid-3,
+  .bc-grid-4,
+  .feature-grid,
+  .guide-grid,
+  .intro-panel {
+    width: 100%;
+    min-width: 0;
   }
 
-  .hero h1 {
-    font-size: clamp(2.2rem, 15vw, 4rem);
-  }
-
-  .stats {
-    grid-template-columns: 1fr;
-  }
-
-  .strip-link {
-    grid-template-columns: 38px minmax(0, 1fr);
-  }
-
-  .strip-arrow {
-    display: none;
+  .card,
+  .card-primary,
+  .bc-card,
+  .card-plain-table,
+  .component-table-panel {
+    width: 100%;
+    max-width: 100%;
   }
 
   .bc-table {
-    display: block;
-    overflow-x: auto;
-    white-space: nowrap;
+    display: table;
+    width: 100%;
+    min-width: 0;
+    table-layout: fixed;
+    white-space: normal;
+  }
+
+  .bc-table th,
+  .bc-table td {
+    width: auto;
+    padding: 9px 8px;
   }
 }

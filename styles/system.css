@@ -578,3 +578,87 @@ body::before {
 .hero-emblem { background:repeating-conic-gradient(from 0deg,rgba(164,122,75,.10) 0 1deg,transparent 1deg 15deg),radial-gradient(circle,rgba(164,122,75,.10) 0 24%,transparent 25% 58%,rgba(164,122,75,.04) 59% 60%,transparent 61%)!important; }
 .catalog-modal { background:rgba(247,241,231,.88)!important; }
 .catalog-toast { background:#FFFDF8!important;color:var(--text-primary)!important; }
+
+/* Correção final de largura — cards e tabelas */
+.card,
+.card-primary,
+.bc-card,
+.card-plain-table,
+.component-table-panel,
+.bc-grid,
+.bc-grid-1,
+.bc-grid-2,
+.bc-grid-3,
+.bc-grid-4,
+.layout-container,
+.bc-container {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.card-plain-table,
+.component-table-panel {
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+}
+
+.bc-table {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  table-layout: fixed !important;
+  display: table !important;
+  white-space: normal !important;
+  box-sizing: border-box !important;
+}
+
+.bc-table th,
+.bc-table td {
+  width: auto !important;
+  min-width: 0 !important;
+  overflow-wrap: anywhere !important;
+  box-sizing: border-box !important;
+}
+
+/* Espaçamento externo responsivo das páginas internas */
+.layout-container,
+.bc-container {
+  width: min(1180px, calc(100% - 64px)) !important;
+  max-width: 1180px !important;
+  margin-inline: auto !important;
+  padding-inline: 0 !important;
+  box-sizing: border-box !important;
+}
+
+.card,
+.card-primary,
+.bc-card,
+.card-plain-table,
+.component-table-panel,
+.bc-grid,
+.bc-grid-1,
+.bc-grid-2,
+.bc-grid-3,
+.bc-grid-4 {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+@media (max-width: 768px) {
+  .layout-container,
+  .bc-container {
+    width: calc(100% - 24px) !important;
+    max-width: 1180px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .layout-container,
+  .bc-container {
+    width: calc(100% - 32px) !important;
+  }
+}
