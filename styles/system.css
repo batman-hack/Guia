@@ -622,6 +622,23 @@ body::before {
   box-sizing: border-box !important;
 }
 
+/* Proporções da tabela de poder de cura */
+.cura-table th:nth-child(1),
+.cura-table td:nth-child(1) {
+  width: 25% !important;
+}
+
+.cura-table th:nth-child(2),
+.cura-table td:nth-child(2) {
+  width: 75% !important;
+}
+
+.cura-table th,
+.cura-table td {
+  padding: 11px 12px;
+  vertical-align: top;
+}
+
 /* Espaçamento externo responsivo das páginas internas */
 .layout-container,
 .bc-container {

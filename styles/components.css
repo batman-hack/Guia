@@ -396,7 +396,7 @@
   min-height: 188px;
   padding: 18px;
   overflow: hidden;
-  border: 1px solid var(--border-standard);
+  border: 5px solid var(--border-standard);
   border-radius: var(--radius-lg);
   background:
     linear-gradient(145deg, rgba(255, 255, 255, .6), rgba(248, 250, 252, .8)),
@@ -509,7 +509,7 @@
   text-transform: uppercase;
   letter-spacing: .12em;
   white-space: nowrap;
-}
+;}
 
 .tag-gold { color: var(--gold-bright); border-color: rgba(37, 99, 235, .3); }
 .tag-crimson { color: var(--crimson-light); border-color: rgba(255, 107, 189, .28); }

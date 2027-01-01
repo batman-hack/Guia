@@ -18,7 +18,7 @@
 
 ### Feitiços (`pages/feiticos.html`)
 - Corrigido o título “Classes Mágicas”.
-- Reformulada a definição de feitiços, desenvolvimento, submagias e técnicas.
+- Reformulada a definição de feitiços, desenvolvimento por natureza mágica e técnicas.
 - Corrigidos “Poder Magico”, “tecnica magica”, “nivel basico”, “máximo”, “fisico” e expressões similares nas tabelas.
 - Melhorada a clareza de efeitos de cura, sem alterar custos ou valores.
 
@@ -82,7 +82,7 @@
 
 ## B. Melhorias editoriais
 
-- Padronização de “Mago”, “Mana”, “Feitiço”, “Submagia”, “Técnica”, “Poder Mágico”, “Poder Físico”, “Estágio”, “Família”, “Grimório” e “Mana Zone/Mana Skin”.
+- Padronização de “Mago”, “Mana”, “Feitiço”, “Técnica”, “Poder Mágico”, “Poder Físico”, “Estágio”, “Família”, “Grimório” e “Mana Zone/Mana Skin”.
 - Estruturação de períodos extensos em explicações mais objetivas.
 - Normalização de rótulos como “Necessário”, “Benefícios”, “Ganho” e “Gasto”.
 - Substituição de repetições desnecessárias e fragmentos incompletos.
